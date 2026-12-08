@@ -458,10 +458,11 @@
                 "PHOTO_PROOF_OF_DELIVERY",
                 "SIGNATURE_PROOF_OF_DELIVERY",
                 "TWO_PERSON_TEAM",
-                "GIFT_DELIVERY"
+                "GIFT_DELIVERY",
+                "DELIVERY_NEEDS_SETUP"
               ]
             },
-            "description": "Special delivery or pickup requirements. `GIFT_DELIVERY` marks the delivery as a gift: the dropoff contact is not texted before it arrives, only once it is delivered, and the driver can still call them. With it, you can also send `gift_sender`."
+            "description": "Special delivery or pickup requirements. `GIFT_DELIVERY` marks the delivery as a gift: the dropoff contact is not texted before it arrives, only once it is delivered, and the driver can still call them. With it, you can also send `gift_sender`. `DELIVERY_NEEDS_SETUP` asks the driver to set the order up at the dropoff. It is only accepted when `delivery_style` is `Catering Pro` or `Special Handling`; with any other style, or with no style, the request is refused with a 422 on `package_requirements`: \"Setup at delivery is only available for the Catering Pro and Special Handling delivery styles.\""
           },
           "items": {
             "type": "array",
