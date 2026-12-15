@@ -189,13 +189,13 @@
     "/quote": {
       "post": {
         "summary": "Quote a delivery",
-        "description": "Prices a delivery without creating one. Takes the same body as `POST /deliveries`.",
+        "description": "Prices a delivery without creating one. Takes the same body as `POST /deliveries`, except that `email` is optional. Phone numbers are optional too.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeliveryRequest"
+                "$ref": "#/components/schemas/QuoteRequest"
               }
             }
           }
@@ -265,7 +265,7 @@
   },
   "components": {
     "schemas": {
-      "DeliveryRequest": {
+      "QuoteRequest": {
         "type": "object",
         "properties": {
           "pickup_address_street": {
@@ -577,10 +577,23 @@
           "dropoff_address_street",
           "dropoff_address_city",
           "dropoff_address_country",
-          "dropoff_name",
-          "email"
+          "dropoff_name"
         ],
-        "description": "A delivery to create. The same body is accepted by POST /quote."
+        "description": "A delivery to price. `POST /deliveries` takes the same body with `email` required."
+      },
+      "DeliveryRequest": {
+        "description": "A delivery to create.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/QuoteRequest"
+          },
+          {
+            "type": "object",
+            "required": [
+              "email"
+            ]
+          }
+        ]
       },
       "Delivery": {
         "type": "object",
