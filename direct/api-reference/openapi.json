@@ -259,7 +259,7 @@
     },
     "/quote": {
       "post": {
-        "description": "Returns a price quote for a delivery without creating an order. Accepts the same parameters as creating an order.",
+        "description": "Returns a price quote for a delivery without creating an order. Accepts the same parameters as creating an order, except that `email` is optional. Phone numbers are optional too.",
         "requestBody": {
           "description": "Delivery details to quote",
           "required": true,
@@ -654,7 +654,7 @@
       }
     }
   },
-      "OrderRequest": {
+      "QuoteRequest": {
         "type": "object",
         "properties": {
           "pickup_address_street": {
@@ -931,12 +931,14 @@
           "pickup_name",
           "dropoff_address",
           "dropoff_name",
-          "email",
           "currency"
         ]
       },
-      "QuoteRequest": {
-        "$ref": "#/components/schemas/OrderRequest"
+      "OrderRequest": {
+        "allOf": [
+          { "$ref": "#/components/schemas/QuoteRequest" },
+          { "type": "object", "required": ["email"] }
+        ]
       },
       "QuoteResponse": {
         "type": "object",
